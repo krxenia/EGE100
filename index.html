@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЕГЭ100 — Онлайн-подготовка к ЕГЭ</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy2: #0F1E38;
+    --card: #162035;
+    --blue: #2D6BE4;
+    --blue-light: #4A84F5;
+    --gold: #F5A623;
+    --gold-light: #FFBE4D;
+    --white: #F8F9FF;
+    --muted: #8A9BBE;
+    --green: #22C55E;
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 5%;
+    background: rgba(10,22,40,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,107,228,.18);
+  }
+  .logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--blue); color: var(--white);
+    border: none; padding: 10px 22px; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .1s;
+  }
+  .nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(45,107,228,.22) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 70%, rgba(245,166,35,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(45,107,228,.18);
+    border: 1px solid rgba(45,107,228,.4);
+    color: var(--blue-light);
+    font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 50px; margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 5.2rem);
+    font-weight: 900; line-height: 1.1;
+    max-width: 900px;
+    margin-bottom: 12px;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-stat {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    padding: 20px 40px; margin: 36px 0;
+  }
+  .hero-stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label { text-align: left; color: var(--muted); font-size: .95rem; line-height: 1.4; }
+  .hero-stat-label strong { display: block; color: var(--white); font-size: 1.05rem; }
+  .hero-sub { max-width: 580px; color: var(--muted); font-size: 1.1rem; margin-bottom: 40px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue); color: var(--white);
+    border: none; padding: 18px 40px; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(45,107,228,.4); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.2); padding: 18px 36px; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; text-decoration: none; margin-left: 12px;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.06); }
+  .hero-badges { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 48px; }
+  .badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50px; padding: 8px 18px;
+    font-size: .85rem; color: var(--muted);
+  }
+  .badge span { font-size: 1rem; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px; background: rgba(255,255,255,.06);
+    border-top: 1px solid rgba(255,255,255,.07);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .stat-item {
+    background: var(--navy2); padding: 36px 24px; text-align: center;
+  }
+  .stat-item .num {
+    font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 700;
+    color: var(--blue-light); display: block;
+  }
+  .stat-item .lbl { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 88px 5%; }
+  .section-eyebrow {
+    font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--blue-light); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    font-weight: 700; line-height: 1.2;
+    max-width: 700px; margin-bottom: 16px;
+  }
+  .section-title em { font-style: normal; color: var(--gold); }
+  .section-sub { color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+
+  /* ── SUBJECTS ── */
+  #subjects { background: var(--navy2); }
+  .subjects-grid {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px;
+  }
+  .subj-pill {
+    padding: 10px 22px; border-radius: 50px;
+    border: 1.5px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    color: var(--muted); font-size: .9rem; font-weight: 500;
+    cursor: pointer; transition: all .2s; white-space: nowrap;
+  }
+  .subj-pill:hover { border-color: var(--blue-light); color: var(--white); background: rgba(45,107,228,.1); }
+  .subj-pill.active {
+    background: var(--blue); border-color: var(--blue);
+    color: var(--white); box-shadow: 0 4px 20px rgba(45,107,228,.35);
+  }
+
+  /* ── PRICING ── */
+  .pricing-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 860px; }
+  @media(max-width:700px){ .pricing-wrapper { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--card); border: 1.5px solid rgba(255,255,255,.08);
+    border-radius: var(--radius); padding: 36px; position: relative; overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .price-card:hover { transform: translateY(-4px); border-color: rgba(45,107,228,.4); }
+  .price-card.featured { border-color: var(--gold); }
+  .price-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--gold); color: var(--navy);
+    font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  .price-card h3 { font-family: 'Unbounded', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+  .price-card .duration { color: var(--muted); font-size: .85rem; margin-bottom: 24px; }
+  .price-main { font-family: 'Unbounded', sans-serif; font-size: 2.2rem; font-weight: 900; line-height: 1; }
+  .price-sub { color: var(--muted); font-size: .83rem; margin-top: 6px; margin-bottom: 6px; }
+  .price-full-option { margin-top: 10px; padding: 12px 14px; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25); border-radius: 10px; }
+  .price-full-option .saving { color: var(--green); font-size: .8rem; font-weight: 600; }
+  .price-full-option .full-price { font-family: 'Unbounded', sans-serif; font-size: 1.4rem; font-weight: 700; margin-top: 2px; }
+  .price-card ul { list-style: none; margin: 20px 0 28px; display: flex; flex-direction: column; gap: 10px; }
+  .price-card ul li { font-size: .88rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .price-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: .85rem; flex-shrink: 0; }
+  .btn-pay {
+    width: 100%; padding: 14px; border-radius: 50px;
+    background: var(--blue); border: none; color: var(--white);
+    font-family: 'Inter', sans-serif; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .btn-pay:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-pay.gold { background: var(--gold); color: var(--navy); }
+  .btn-pay.gold:hover { background: var(--gold-light); }
+
+  /* ── PLATFORM ── */
+  .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .platform-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,.07);
+    border-radius: var(--radius); padding: 32px;
+    transition: border-color .2s, transform .2s;
+  }
+  .platform-card:hover { border-color: rgba(45,107,228,.35); transform: translateY(-3px); }
+  .plat-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .platform-card h4 { font-family: 'Unbounded', sans-serif; font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
+  .platform-card p { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+
+  /* ── HOW ── */
+  #how { background: var(--navy2); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; }
+  .step { padding: 32px 28px; position: relative; }
+  .step:not(:last-child)::after {
+    content: '→'; position: absolute; right: -8px; top: 38px;
+    color: var(--blue-light); font-size: 1.2rem;
+  }
+  @media(max-width:700px){ .step:not(:last-child)::after { display:none; } }
+  .step-num {
+    font-family: 'Unbounded', sans-serif; font-size: 3rem; font-weight: 900;
+    color: rgba(45,107,228,.2); line-height: 1; margin-bottom: 12px;
+  }
+  .step h4 { font-weight: 600; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: .88rem; }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .faq-item { background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius); overflow: hidden; }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 28px; cursor: pointer; font-weight: 600; gap: 16px;
+    transition: background .2s;
+  }
+  .faq-q:hover { background: rgba(255,255,255,.03); }
+  .faq-icon { color: var(--blue-light); font-size: 1.3rem; transition: transform .25s; flex-shrink: 0; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s;
+    padding: 0 28px; color: var(--muted); font-size: .92rem; line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 28px 22px; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(120deg, #1a3a6e 0%, #0e2348 100%);
+    border-top: 1px solid rgba(45,107,228,.25);
+    border-bottom: 1px solid rgba(45,107,228,.25);
+    padding: 80px 5%; text-align: center;
+  }
+  .cta-band h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; margin-bottom: 14px; }
+  .cta-band p { color: var(--muted); max-width: 500px; margin: 0 auto 36px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy2);
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding: 40px 5%; text-align: center;
+    color: var(--muted); font-size: .85rem;
+  }
+  footer .logo { font-size: 1.1rem; margin-bottom: 8px; display: block; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid rgba(45,107,228,.3);
+    border-radius: 24px; padding: 40px;
+    width: 100%; max-width: 440px; margin: 16px;
+    position: relative; animation: slideUp .3s ease;
+  }
+  @keyframes slideUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.5rem; cursor: pointer; line-height: 1;
+    transition: color .2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal h3 { font-family: 'Unbounded', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+  .modal-amount {
+    color: var(--gold); font-family: 'Unbounded', sans-serif; font-size: 1.6rem;
+    font-weight: 900; margin-bottom: 24px;
+  }
+  .modal label { display: block; color: var(--muted); font-size: .82rem; margin-bottom: 6px; }
+  .modal input, .modal select {
+    width: 100%; background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.1);
+    border-radius: 10px; padding: 12px 14px;
+    color: var(--white); font-family: 'Inter', sans-serif; font-size: .95rem;
+    margin-bottom: 16px; outline: none; transition: border-color .2s;
+  }
+  .modal input:focus, .modal select:focus { border-color: var(--blue-light); }
+  .modal input::placeholder { color: var(--muted); }
+  .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-row > div { display: flex; flex-direction: column; }
+  .modal-row label { font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
+  .modal-row input { margin-bottom: 0; }
+  .btn-confirm {
+    width: 100%; padding: 16px; border-radius: 50px;
+    background: var(--blue); border: none; color: var(--white);
+    font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; margin-top: 8px;
+  }
+  .btn-confirm:hover { background: var(--blue-light); }
+  .secure-note { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 12px; }
+
+  /* ── THANK YOU ── */
+  .thankyou-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1001;
+    background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+  }
+  .thankyou-overlay.active { display: flex; }
+  .thankyou-box {
+    background: var(--card); border: 1px solid rgba(34,197,94,.3);
+    border-radius: 24px; padding: 48px 40px; text-align: center;
+    width: 100%; max-width: 400px; margin: 16px;
+    animation: slideUp .3s ease;
+  }
+  .ty-icon { font-size: 3.5rem; margin-bottom: 16px; }
+  .thankyou-box h3 { font-family: 'Unbounded', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+  .thankyou-box p { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-bottom: 28px; }
+  .btn-ty { background: var(--green); color: var(--navy); border: none; padding: 14px 36px; border-radius: 50px; font-weight: 600; font-size: .95rem; cursor: pointer; transition: opacity .2s; }
+  .btn-ty:hover { opacity: .85; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    nav ul { display: none; }
+    .hero-stat { padding: 16px 24px; }
+  }
+  @media(max-width:600px){
+    .btn-outline { display: none; }
+    section { padding: 64px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="logo" href="#">ЕГЭ<span>100</span></a>
+  <ul>
+    <li><a href="#subjects">Предметы</a></li>
+    <li><a href="#platform">Платформа</a></li>
+    <li><a href="#how">Как всё устроено</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollToSubjects()">Выбрать предмет</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">Онлайн-школа подготовки к ЕГЭ</div>
+  <h1>Подготовься к ЕГЭ<br>и получи <em>90+</em> баллов</h1>
+  <div class="hero-stat">
+    <div class="hero-stat-num">10 000</div>
+    <div class="hero-stat-label">
+      <strong>учеников уже сдали на 90+</strong>
+      результат подтверждён сертификатами
+    </div>
+  </div>
+  <p class="hero-sub">12 предметов. Живые вебинары, проверка домашних работ кураторами и поддержка 7 дней в неделю.</p>
+  <div>
+    <button class="btn-primary" onclick="scrollToSubjects()">
+      <span>Выбрать предмет</span> →
+    </button>
+    <a href="#platform" class="btn-outline">Как это работает</a>
+  </div>
+  <div class="hero-badges">
+    <div class="badge"><span>📅</span> Вебинары 3 раза в неделю</div>
+    <div class="badge"><span>✍️</span> Проверка ДЗ кураторами</div>
+    <div class="badge"><span>📋</span> Пробный ЕГЭ раз в месяц</div>
+    <div class="badge"><span>💬</span> Кураторы онлайн 10–22 МСК</div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-strip">
+  <div class="stat-item"><span class="num">12</span><div class="lbl">предметов ЕГЭ</div></div>
+  <div class="stat-item"><span class="num">10 000+</span><div class="lbl">выпускников с 90+ баллами</div></div>
+  <div class="stat-item"><span class="num">3×</span><div class="lbl">вебинара каждую неделю</div></div>
+  <div class="stat-item"><span class="num">1×</span><div class="lbl">пробный ЕГЭ в месяц</div></div>
+  <div class="stat-item"><span class="num">10–22</span><div class="lbl">часы работы кураторов МСК</div></div>
+</div>
+
+<!-- ── SUBJECTS & PRICING ── -->
+<section id="subjects">
+  <div class="section-eyebrow">Выбери предмет</div>
+  <h2 class="section-title">Нажми на предмет — и увидишь цены</h2>
+  <p class="section-sub">Все курсы ведут преподаватели с опытом 5+ лет. Программа обновляется под формат ЕГЭ текущего года.</p>
+
+  <div class="subjects-grid" id="subjectsGrid">
+    <button class="subj-pill active" data-subj="Русский язык" onclick="selectSubj(this)">Русский язык</button>
+    <button class="subj-pill" data-subj="Математика (база)" onclick="selectSubj(this)">Математика (база)</button>
+    <button class="subj-pill" data-subj="Математика (профиль)" onclick="selectSubj(this)">Математика (профиль)</button>
+    <button class="subj-pill" data-subj="Физика" onclick="selectSubj(this)">Физика</button>
+    <button class="subj-pill" data-subj="Химия" onclick="selectSubj(this)">Химия</button>
+    <button class="subj-pill" data-subj="История" onclick="selectSubj(this)">История</button>
+    <button class="subj-pill" data-subj="Обществознание" onclick="selectSubj(this)">Обществознание</button>
+    <button class="subj-pill" data-subj="Информатика" onclick="selectSubj(this)">Информатика</button>
+    <button class="subj-pill" data-subj="Биология" onclick="selectSubj(this)">Биология</button>
+    <button class="subj-pill" data-subj="География" onclick="selectSubj(this)">География</button>
+    <button class="subj-pill" data-subj="Английский язык" onclick="selectSubj(this)">Английский</button>
+    <button class="subj-pill" data-subj="Литература" onclick="selectSubj(this)">Литература</button>
+  </div>
+
+  <!-- PRICING CARDS -->
+  <div class="pricing-wrapper" id="pricingBlock">
+
+    <!-- ГОДОВОЙ -->
+    <div class="price-card">
+      <h3 id="card1-title">Годовой курс</h3>
+      <div class="duration" id="card1-dur">9 месяцев · Русский язык</div>
+      <div class="price-main" id="card1-monthly">3 200 <small style="font-size:1rem;font-weight:500">₽/мес</small></div>
+      <div class="price-sub">или оплатить весь курс сразу:</div>
+      <div class="price-full-option">
+        <div class="saving">🎉 Экономия 15% — 4 320 ₽</div>
+        <div class="full-price" id="card1-full">24 480 ₽</div>
+        <div style="color:var(--muted);font-size:.78rem;margin-top:2px">вместо 28 800 ₽</div>
+      </div>
+      <ul>
+        <li>Вебинары 3 раза в неделю</li>
+        <li>Домашние задания с проверкой</li>
+        <li>12 пробных ЕГЭ с обратной связью</li>
+        <li>Куратор онлайн 10–22 МСК</li>
+        <li>Доступ к записям вебинаров</li>
+        <li>Итоговые тесты по темам</li>
+      </ul>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-pay" onclick="openPayModal('Годовой курс (ежемесячно)', '3 200 ₽/мес', 'month')">
+          Оплатить помесячно — 3 200 ₽/мес
+        </button>
+        <button class="btn-pay gold" onclick="openPayModal('Годовой курс (полная оплата)', '24 480 ₽', 'full-year')">
+          Оплатить сразу — 24 480 ₽
+        </button>
+      </div>
+    </div>
+
+    <!-- ПОЛУГОДОВОЙ -->
+    <div class="price-card featured">
+      <div class="price-badge">Популярный</div>
+      <h3 id="card2-title">Полугодовой курс</h3>
+      <div class="duration" id="card2-dur">6 месяцев · Русский язык</div>
+      <div class="price-main" id="card2-monthly">3 600 <small style="font-size:1rem;font-weight:500">₽/мес</small></div>
+      <div class="price-sub">или оплатить весь курс сразу:</div>
+      <div class="price-full-option">
+        <div class="saving">🎉 Экономия 15% — 3 240 ₽</div>
+        <div class="full-price" id="card2-full">18 360 ₽</div>
+        <div style="color:var(--muted);font-size:.78rem;margin-top:2px">вместо 21 600 ₽</div>
+      </div>
+      <ul>
+        <li>Вебинары 3 раза в неделю</li>
+        <li>Домашние задания с проверкой</li>
+        <li>6 пробных ЕГЭ с обратной связью</li>
+        <li>Куратор онлайн 10–22 МСК</li>
+        <li>Доступ к записям вебинаров</li>
+        <li>Концентрированная программа</li>
+      </ul>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-pay" onclick="openPayModal('Полугодовой курс (ежемесячно)', '3 600 ₽/мес', 'month')">
+          Оплатить помесячно — 3 600 ₽/мес
+        </button>
+        <button class="btn-pay gold" onclick="openPayModal('Полугодовой курс (полная оплата)', '18 360 ₽', 'full-semi')">
+          Оплатить сразу — 18 360 ₽
+        </button>
+      </div>
+    </div>
+
+  </div>
+  <p style="margin-top:20px;color:var(--muted);font-size:.83rem;">
+    💳 Доступна рассрочка без переплат — подробнее в <a href="#faq" style="color:var(--blue-light)">FAQ</a>
+  </p>
+</section>
+
+<!-- ── PLATFORM ── -->
+<section id="platform" style="background:var(--navy2);">
+  <div class="section-eyebrow">Что входит в курс</div>
+  <h2 class="section-title">Всё для уверенной <em>сдачи ЕГЭ</em></h2>
+  <p class="section-sub">Мы не просто даём теорию. Каждый блок выстроен так, чтобы ты реально сдал экзамен — не просто «прошёл курс».</p>
+  <div class="platform-grid">
+    <div class="platform-card">
+      <div class="plat-icon">🎥</div>
+      <h4>Живые вебинары 3 раза в неделю</h4>
+      <p>Преподаватель разбирает темы в прямом эфире, отвечает на вопросы. Записи всех занятий сохраняются — ничего не пропустишь.</p>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">✍️</div>
+      <h4>Домашние задания с проверкой</h4>
+      <p>Куратор проверяет каждую работу и даёт развёрнутую обратную связь. Ты знаешь, где ошибаешься, а не просто смотришь «правильный ответ».</p>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">📋</div>
+      <h4>Пробный ЕГЭ раз в месяц</h4>
+      <p>Полноформатный экзамен в условиях, максимально приближённых к реальным. После — подробный разбор с баллами и рекомендациями.</p>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">💬</div>
+      <h4>Кураторы на связи 10–22 МСК</h4>
+      <p>Застрял на задаче в 21:00 — напиши куратору. Мы работаем каждый день, без выходных и праздников, пока ты готовишься.</p>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">📚</div>
+      <h4>Актуальная программа ЕГЭ</h4>
+      <p>Материалы обновляются под каждый учебный год. Никаких устаревших тем — только то, что будет на реальном экзамене.</p>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">📈</div>
+      <h4>Личный прогресс</h4>
+      <p>В личном кабинете видно, сколько баллов ты набираешь на каждом пробнике, и как растёт результат от месяца к месяцу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="section-eyebrow">Как всё устроено</div>
+  <h2 class="section-title">Четыре шага до <em>90+ баллов</em></h2>
+  <p class="section-sub">Всё просто: выбираешь предмет, оплачиваешь удобным способом и начинаешь заниматься уже сегодня.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Выбери предмет и курс</h4>
+      <p>Нажми на нужный предмет выше, выбери годовой или полугодовой формат.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Оплати удобным способом</h4>
+      <p>Платить можно каждый месяц или сразу за весь курс — со скидкой 15%.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Получи доступ к платформе</h4>
+      <p>После оплаты на почту придут данные для входа в личный кабинет.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Учись и сдай на 90+</h4>
+      <p>Вебинары, домашки, пробники и поддержка куратора — всё включено.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" style="background:var(--navy2);">
+  <div class="section-eyebrow">Частые вопросы</div>
+  <h2 class="section-title">Всё, что хочется спросить</h2>
+  <p class="section-sub">Не нашёл ответа? Напиши нам в чат — ответим за несколько минут.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Могу ли я сменить предмет после начала курса?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Да, смена предмета возможна один раз в течение первых 14 дней с момента оплаты. Для этого напиши в поддержку — мы переведём тебя на новый предмет без доплаты. После 14 дней смена предмета осуществляется при оплате нового курса.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Есть ли рассрочка?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Да! Мы предлагаем рассрочку без переплат на 3 или 6 месяцев через банк-партнёр (Тинькофф, Сбер). Чтобы оформить рассрочку, выбери соответствующий способ оплаты на этапе оформления заказа. Решение банка приходит за 2–5 минут.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Когда начинается следующий поток?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Новые потоки стартуют каждый месяц — 1-го числа. Если ты оплатишь курс в середине месяца, до начала нового потока у тебя будет доступ к вводным материалам и записям предыдущих вебинаров.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Что делать, если я пропускаю вебинар?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Все вебинары записываются и загружаются в личный кабинет в течение 2 часов после окончания. Записи хранятся весь период обучения. Если пропустил — просмотри запись в удобное время и задай вопросы куратору в чате.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Возможен ли возврат средств?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Да. Если ты оплатил курс, но он тебе не подошёл, мы вернём деньги за неиспользованные месяцы. Для этого нужно подать заявку через личный кабинет в течение 7 дней после первого занятия.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Можно ли заниматься по двум предметам сразу?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Конечно! Для каждого предмета оформляется отдельный курс. При покупке двух и более курсов одновременно действует скидка 10% на каждый из них. Напиши в поддержку, чтобы получить промокод.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Чем отличается годовой курс от полугодового?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Годовой курс — это глубокое и спокойное погружение в предмет: теория разбирается подробно, темп комфортный. Полугодовой курс рассчитан на тех, кто уже знает основы и хочет сосредоточиться на практике, разборе сложных заданий и стратегии сдачи экзамена.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BAND ── -->
+<div class="cta-band">
+  <h2>Начни готовиться к ЕГЭ прямо сейчас</h2>
+  <p>10 000 учеников уже сдали на 90+. Выбери предмет и присоединяйся.</p>
+  <button class="btn-primary" onclick="scrollToSubjects()">Выбрать предмет и записаться →</button>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a class="logo" href="#">ЕГЭ<span style="color:var(--gold)">100</span></a>
+  <p>© 2025 Онлайн-школа ЕГЭ100. Все права защищены.</p>
+  <p style="margin-top:6px">Учебный демонстрационный сайт — оплата тестовая, реального списания не происходит.</p>
+</footer>
+
+<!-- ── PAYMENT MODAL ── -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closePayModal()">×</button>
+    <h3 id="modalTitle">Оформление курса</h3>
+    <div style="color:var(--muted);font-size:.85rem;margin-bottom:4px" id="modalSubject">Русский язык</div>
+    <div class="modal-amount" id="modalAmount">3 200 ₽</div>
+
+    <label>Имя</label>
+    <input type="text" id="payName" placeholder="Иван Иванов">
+
+    <label>Email</label>
+    <input type="email" id="payEmail" placeholder="ivan@email.ru">
+
+    <label>Номер карты</label>
+    <input type="text" id="payCard" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)">
+
+    <div class="modal-row">
+      <div>
+        <label>Срок действия</label>
+        <input type="text" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+      </div>
+      <div>
+        <label>CVV</label>
+        <input type="text" placeholder="•••" maxlength="3" style="letter-spacing:.15em">
+      </div>
+    </div>
+
+    <button class="btn-confirm" onclick="processPayment()">Оплатить</button>
+    <div class="secure-note">🔒 Защищённое соединение · Тестовая оплата</div>
+  </div>
+</div>
+
+<!-- ── THANK YOU OVERLAY ── -->
+<div class="thankyou-overlay" id="thankYouOverlay">
+  <div class="thankyou-box">
+    <div class="ty-icon">✅</div>
+    <h3>Спасибо за покупку!</h3>
+    <p>Доступ к курсу отправлен на указанный email. Добро пожаловать в ЕГЭ100 — готовься к 90+ баллам!</p>
+    <button class="btn-ty" onclick="closeThankyou()">Закрыть</button>
+  </div>
+</div>
+
+<script>
+  // ── SUBJECT SELECTION ──
+  let currentSubject = 'Русский язык';
+  function selectSubj(el) {
+    document.querySelectorAll('.subj-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    currentSubject = el.dataset.subj;
+    document.getElementById('card1-dur').textContent = '9 месяцев · ' + currentSubject;
+    document.getElementById('card2-dur').textContent = '6 месяцев · ' + currentSubject;
+    // Scroll pricing into view on mobile
+    if(window.innerWidth < 700) {
+      document.getElementById('pricingBlock').scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+  }
+
+  function scrollToSubjects() {
+    document.getElementById('subjects').scrollIntoView({behavior:'smooth'});
+  }
+
+  // ── FAQ ──
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // ── PAYMENT MODAL ──
+  let currentPlan = '';
+  function openPayModal(title, amount, plan) {
+    currentPlan = plan;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalSubject').textContent = currentSubject;
+    document.getElementById('modalAmount').textContent = amount;
+    document.getElementById('payName').value = '';
+    document.getElementById('payEmail').value = '';
+    document.getElementById('payCard').value = '';
+    document.getElementById('payModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePayModal() {
+    document.getElementById('payModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g,'').substring(0,16);
+    input.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+  function formatExpiry(input) {
+    let v = input.value.replace(/\D/g,'').substring(0,4);
+    if(v.length >= 3) v = v.substring(0,2) + '/' + v.substring(2);
+    input.value = v;
+  }
+
+  function processPayment() {
+    const name = document.getElementById('payName').value.trim();
+    const email = document.getElementById('payEmail').value.trim();
+    const card = document.getElementById('payCard').value.trim();
+    if(!name || !email || card.length < 19) {
+      alert('Пожалуйста, заполни все поля корректно.');
+      return;
+    }
+    // Simulate processing
+    const btn = document.querySelector('.btn-confirm');
+    btn.textContent = 'Обрабатываем...';
+    btn.disabled = true;
+    setTimeout(() => {
+      closePayModal();
+      btn.textContent = 'Оплатить';
+      btn.disabled = false;
+      showThankyou();
+    }, 1800);
+  }
+
+  function showThankyou() {
+    document.getElementById('thankYouOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeThankyou() {
+    document.getElementById('thankYouOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Close modals on overlay click
+  document.getElementById('payModal').addEventListener('click', function(e){
+    if(e.target === this) closePayModal();
+  });
+  document.getElementById('thankYouOverlay').addEventListener('click', function(e){
+    if(e.target === this) closeThankyou();
+  });
+</script>
+</body>
+</html>
